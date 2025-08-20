@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="Biotecnologia na área da saúde — Testes rápidos: conceitos, tipos, aplicações, vantagens, desafios e tendências futuras." />
+  <title>Biotecnologia na Saúde — Testes Rápidos</title>
+
+  <!-- ================================
+       ESTILOS (CSS) — tudo embutido
+       ================================ -->
+  <style>
+    /* -------------------------------
+       Variáveis de tema e reset
+       ------------------------------- */
+    :root{
+      --bg0: #070b14;            /* fundo base */
+      --bg1: #0b1220;            /* fundo gradiente */
+      --bg2: #0f1a33;            /* painéis escuros */
+      --glass: rgba(255,255,255,.08);
+      --glass-strong: rgba(255,255,255,.12);
+      --txt: #e6eefc;            /* texto principal */
+      --muted: #9fb2d6;          /* texto secundário */
+      --brand: #66d1ff;          /* acento tecnológico */
+      --brand-2:#8cffc7;         /* acento secundário */
+      --danger:#ff7a7a;
+      --warn:#ffd166;
+      --ok:#6ee7b7;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --radius-lg: 20px;
+      --speed: .35s;
+      --maxw: 1120px;
+    }
+
+    /* Reset simples e tipografia */
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+      color:var(--txt);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #1b2a52 0%, transparent 55%),
+        radial-gradient(900px 500px at 110% 10%, #193a2f 0%, transparent 50%),
+        linear-gradient(180deg, var(--bg1), var(--bg0));
+      min-height:100dvh;
+      line-height:1.6;
+    }
+    img{max-width:100%;height:auto;border-radius:12px}
+    a{color:var(--brand);text-decoration:none}
+    a:hover{opacity:.9;text-decoration:underline}
+    h1,h2,h3{line-height:1.2;margin:0 0 .6rem}
+    h1{font-size:clamp(2rem, 3vw + 1rem, 3rem)}
+    h2{font-size:clamp(1.4rem, 1.2vw + 1rem, 2rem)}
+    p{margin:.4rem 0 1rem}
+
+    /* -------------------------------
+       Efeitos de vidro (glassmorphism)
+       ------------------------------- */
+    .glass{
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+    .glass-strong{
+      background: var(--glass-strong);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: 0 15px 50px rgba(0,0,0,.45);
+      border-radius: var(--radius-lg);
+    }
+
+    /* -------------------------------
+       Header fixo + navegação
+       ------------------------------- */
+    .skip-link{
+      position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden;
+    }
+    .skip-link:focus{
+      position:fixed;left:1rem;top:1rem;width:auto;height:auto;padding:.6rem .8rem;
+      z-index:10000;background:#000;border-radius:8px
+    }
+
+    header.navbar{
+      position:sticky; top:0; z-index:9999;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background:linear-gradient(180deg, rgba(10,15,28,.9), rgba(10,15,28,.6));
+      border-bottom:1px solid rgba(255,255,255,.12);
+    }
+    .nav-inner{
+      max-width:var(--maxw);
+      margin:0 auto;
+      padding:.6rem 1rem;
+      display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    }
+    .brand{
+      display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:.4px
+    }
+    .brand .logo{
+      width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+      background:linear-gradient(135deg, var(--brand), var(--brand-2));
+      color:#04202c; font-weight:900;
+      box-shadow: inset 0 0 12px rgba(255,255,255,.6), 0 6px 18px rgba(0,0,0,.35);
+    }
+    nav ul{
+      list-style:none;margin:0;padding:0;display:flex;gap:.6rem;align-items:center
+    }
+    nav a{
+      display:inline-block;padding:.5rem .8rem;border-radius:10px;font-weight:600;color:var(--txt);
+      transition: transform var(--speed), background var(--speed), color var(--speed);
+    }
+    nav a:hover, nav a.active{
+      background: rgba(255,255,255,.08);
+      transform: translateY(-1px);
+      text-decoration:none
+    }
+
+    /* Hambúrguer (mobile) */
+    .burger{
+      display:none;cursor:pointer;border:1px solid rgba(255,255,255,.2);
+      padding:.5rem;border-radius:10px;transition:background var(--speed), transform var(--speed);
+      background:rgba(255,255,255,.06)
+    }
+    .burger:active{transform:scale(.98)}
+    .burger span{display:block;width:22px;height:2px;background:var(--txt);margin:4px 0;transition:all var(--speed)}
+    .burger.is-open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+    .burger.is-open span:nth-child(2){opacity:0}
+    .burger.is-open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+    .menu{
+      display:flex;align-items:center;gap:.4rem;flex-wrap:wrap
+    }
+    @media (max-width: 880px){
+      .burger{display:block}
+      .menu{
+        position:fixed; inset:56px 0 auto 0; /* abaixo do header */
+        background:rgba(3,6,12,.85);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom:1px solid rgba(255,255,255,.12);
+        display:none; padding:1rem; flex-direction:column; align-items:stretch; gap:.2rem;
+      }
+      .menu.open{display:flex}
+      .menu a{padding:.8rem 1rem;border-radius:12px}
+    }
+
+    /* -------------------------------
+       Herói / Capa
+       ------------------------------- */
+    .hero{
+      max-width:var(--maxw);
+      margin:1.4rem auto 0;
+      padding: clamp(1rem, 3vw, 2rem);
+      display:grid;grid-template-columns:1.2fr .8fr;gap:1.2rem;align-items:center;
+    }
+    .hero .panel{
+      padding:2rem;
+      position:relative;overflow:hidden;
+    }
+    .hero .badge{
+      display:inline-flex;gap:.5rem;align-items:center;
+      padding:.35rem .65rem;border-radius:999px;font-size:.85rem;
+      background:linear-gradient(135deg, rgba(102,209,255,.25), rgba(140,255,199,.2));
+      border:1px solid rgba(255,255,255,.2);
+    }
+    .hero h1 span{
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .hero .subtitle{color:var(--muted);max-width:60ch}
+    .hero .cta{
+      display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap
+    }
+    .btn{
+      appearance:none;border:none;cursor:pointer;
+      padding:.8rem 1rem;border-radius:12px;font-weight:700;
+      transition: transform var(--speed), filter var(--speed), background var(--speed);
+    }
+    .btn-primary{
+      background:linear-gradient(135deg, var(--brand), var(--brand-2)); color:#031018;
+      box-shadow:0 12px 30px rgba(102,209,255,.25);
+    }
+    .btn-primary:hover{filter:saturate(110%); transform:translateY(-1px)}
+    .btn-ghost{
+      background:rgba(255,255,255,.06); color:var(--txt); border:1px solid rgba(255,255,255,.12)
+    }
+    .btn-ghost:hover{background:rgba(255,255,255,.1)}
+
+    .hero-visual{
+      aspect-ratio: 1 / 1; min-height: 320px; display:grid;place-items:center; isolation:isolate;
+    }
+    .orb{
+      width:min(86%, 520px); aspect-ratio:1/1; border-radius:50%;
+      background:
+        radial-gradient(closest-side, rgba(140,255,199,.35), transparent 60%),
+        radial-gradient(closest-side, rgba(102,209,255,.35), transparent 60%),
+        conic-gradient(from 210deg, rgba(102,209,255,.35), rgba(140,255,199,.35), rgba(102,209,255,.35));
+      filter: blur(10px) saturate(120%);
+      box-shadow: inset 0 0 60px rgba(255,255,255,.25), 0 30px 120px rgba(0,0,0,.45);
+      position:relative;
+    }
+    .orb::after{
+      content:""; position:absolute; inset:12%; border-radius:50%;
+      background: radial-gradient(closest-side, rgba(255,255,255,.25), transparent 60%);
+      border:1px solid rgba(255,255,255,.25);
+      backdrop-filter: blur(6px);
+    }
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr}
+      .hero-visual{order:-1}
+    }
+
+    /* -------------------------------
+       Seções genéricas
+       ------------------------------- */
+    section{
+      max-width:var(--maxw);
+      margin: clamp(1.4rem, 3vw, 2rem) auto;
+      padding: clamp(1rem, 3vw, 2rem);
+    }
+    .section-title{
+      display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem
+    }
+    .section-title .dot{
+      width:12px;height:12px;border-radius:50%;
+      background:linear-gradient(135deg, var(--brand), var(--brand-2));
+      box-shadow: 0 0 0 6px rgba(102,209,255,.12);
+    }
+    .lead{color:var(--muted);max-width:75ch}
+
+    /* Cards */
+    .grid{
+      display:grid; gap:1rem;
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .col-4{grid-column: span 4}
+    .col-6{grid-column: span 6}
+    .col-12{grid-column: span 12}
+    @media (max-width: 960px){
+      .col-4{grid-column: span 6}
+      .col-6{grid-column: span 12}
+    }
+    @media (max-width: 640px){
+      .col-4,.col-6{grid-column: span 12}
+    }
+    .card{
+      padding:1.1rem; position:relative; overflow:hidden;
+      transition: transform var(--speed), background var(--speed), border var(--speed);
+    }
+    .card:hover{transform: translateY(-3px)}
+    .card .kicker{font-size:.82rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+    .card h3{margin:.3rem 0 .4rem}
+    .chip{
+      display:inline-flex;align-items:center;gap:.4rem;
+      padding:.25rem .5rem;border-radius:999px;border:1px solid rgba(255,255,255,.18);
+      background:rgba(255,255,255,.06); font-size:.8rem; color:var(--muted)
+    }
+
+    /* Estatísticas */
+    .stats{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;align-items:stretch
+    }
+    .stat{
+      padding:1rem; text-align:center
+    }
+    .stat .num{font-weight:900; font-size: clamp(1.6rem, 2.6vw, 2.4rem)}
+    .stat .label{color:var(--muted); font-size:.9rem}
+    @media (max-width:900px){
+      .stats{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:560px){
+      .stats{grid-template-columns:1fr}
+    }
+
+    /* Linha do tempo */
+    .timeline{
+      position:relative;padding-left:1rem;margin:1rem 0
+    }
+    .timeline::before{
+      content:""; position:absolute; left:.6rem; top:.2rem; bottom:.2rem; width:2px;
+      background: linear-gradient(180deg, var(--brand), transparent);
+      border-radius:2px;
+    }
+    .t-item{
+      position:relative;margin:.8rem 0 .8rem 0;padding-left:1.6rem
+    }
+    .t-item::before{
+      content:""; position:absolute; left:-.05rem; top:.35rem; width:12px;height:12px;border-radius:50%;
+      background:linear-gradient(135deg, var(--brand), var(--brand-2));
+      box-shadow:0 0 0 6px rgba(102,209,255,.12);
+    }
+    .t-year{font-weight:800}
+    .t-note{color:var(--muted)}
+
+    /* Curiosidades (cards clicáveis) */
+    .curio{
+      cursor:pointer; user-select:none;
+      transition: transform var(--speed), box-shadow var(--speed);
+    }
+    .curio:hover{transform:translateY(-2px)}
+    .curio .hint{font-size:.85rem;color:var(--muted)}
+
+    /* Pop-up (modal) */
+    .modal{
+      position:fixed; inset:0; display:none; place-items:center; z-index:10000;
+      background:rgba(4,8,16,.55); backdrop-filter: blur(6px);
+      padding:1rem;
+    }
+    .modal.open{display:grid}
+    .modal .content{
+      max-width:720px; width:100%;
+      padding:1.2rem 1.2rem 1rem; position:relative;
+    }
+    .modal .close{
+      position:absolute; top:.6rem; right:.6rem; border:none; cursor:pointer;
+      background:rgba(255,255,255,.08); color:var(--txt); border:1px solid rgba(255,255,255,.2);
+      padding:.45rem .6rem;border-radius:10px;font-weight:700
+    }
+
+    /* Tabelas simples de comparação */
+    .table{
+      width:100%; border-collapse:separate; border-spacing:0; overflow:hidden; border-radius:12px
+    }
+    .table th, .table td{
+      text-align:left; padding:.8rem; border-bottom:1px solid rgba(255,255,255,.08)
+    }
+    .table thead th{
+      background:rgba(255,255,255,.06)
+    }
+    .table tr:hover td{background:rgba(255,255,255,.03)}
+
+    /* Botão topo */
+    #toTop{
+      position:fixed; right:1rem; bottom:1rem; z-index:1000;
+      opacity:0; pointer-events:none; transform: translateY(10px);
+      transition: opacity var(--speed), transform var(--speed);
+    }
+    #toTop.show{opacity:1; pointer-events:auto; transform: translateY(0)}
+
+    /* Rodapé */
+    footer{
+      border-top:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.04);
+      padding:1.4rem 1rem; color:var(--muted)
+    }
+    footer .links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem}
+    footer .links a{color:var(--txt)}
+  </style>
+</head>
+
+<body>
+  <!-- Link de acessibilidade para pular direto ao conteúdo -->
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ====================================
+       HEADER + MENU FIXO (com hambúrguer)
+       ==================================== -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand" aria-label="Identidade do site">
+        <div class="logo" aria-hidden="true">β</div>
+        <span>Biotecnologia • Testes Rápidos</span>
+      </div>
+
+      <!-- Botão hambúrguer (mobile) -->
+      <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Menu -->
+      <nav role="navigation" aria-label="Seções do site">
+        <ul id="menu" class="menu">
+          <li><a href="#intro" class="nav-link">Introdução</a></li>
+          <li><a href="#importancia" class="nav-link">Importância</a></li>
+          <li><a href="#tipos" class="nav-link">Tipos</a></li>
+          <li><a href="#aplicacoes" class="nav-link">Aplicações</a></li>
+          <li><a href="#vantagens" class="nav-link">Vantagens</a></li>
+          <li><a href="#desafios" class="nav-link">Desafios</a></li>
+          <li><a href="#curiosidades" class="nav-link">Curiosidades</a></li>
+          <li><a href="#tecnologias" class="nav-link">Tecnologias</a></li>
+          <li><a href="#futuro" class="nav-link">Tendências</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================================
+       HERO / CAPA
+       ================================ -->
+  <section id="intro" class="hero" aria-labelledby="title-hero">
+    <div class="panel glass-strong">
+      <div class="badge">Biotecnologia: <strong>Revolucionando a Medicina</strong></div>
+      <h1 id="title-hero" style="margin-top:.6rem">
+        Testes Rápidos <span>na Área da Saúde</span>
+      </h1>
+      <p class="subtitle">
+        Dos testes de gravidez aos painéis de antígeno e RT-PCR, a biotecnologia encurta o tempo entre suspeita e diagnóstico.
+        Conheça tipos, aplicações, benefícios, limitações e o que vem por aí.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#tipos">Explorar Tipos</a>
+        <a class="btn btn-ghost" href="#conteudo">Ver Conteúdo</a>
+      </div>
+    </div>
+    <div class="hero-visual glass">
+      <div class="orb" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- Âncora para "Pular para o conteúdo" -->
+  <span id="conteudo" hidden></span>
+
+  <!-- ================================
+       IMPORTÂNCIA
+       ================================ -->
+  <section id="importancia" class="glass">
+    <div class="section-title">
+      <span class="dot" aria-hidden="true"></span>
+      <h2>Por que os testes rápidos importam?</h2>
+    </div>
+    <p class="lead">
+      Testes rápidos reduzem o tempo de decisão clínica de dias para minutos. Em surtos, triagens em massa
+      e pronto atendimento, isso salva vidas, otimiza recursos e diminui a transmissão.
+    </p>
+
+    <!-- Estatísticas com contadores animados -->
+    <div class="stats">
+      <div class="stat glass">
+        <div class="num" data-count="15">0</div>
+        <div class="label">minutos: resultados típicos de antígeno</div>
+      </div>
+      <div class="stat glass">
+        <div class="num" data-count="98">0</div>
+        <div class="label">%</div>
+        <div class="label">sensibilidade de RT-PCR (condições ideais)</div>
+      </div>
+      <div class="stat glass">
+        <div class="num" data-count="2">0</div>
+        <div class="label">ml de amostra em testes laboratoriais podem virar μl em chips</div>
+      </div>
+      <div class="stat glass">
+        <div class="num" data-count="5">0</div>
+        <div class="label">dias de isolamento evitados com triagem eficiente</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================
+       TIPOS DE TESTES (cards)
+       ================================ -->
+  <section id="tipos">
+    <div class="section-title">
+      <span class="dot"></span>
+      <h2>Diversidade de Testes Rápidos</h2>
+    </div>
+    <p class="lead">Tiras imunocromatográficas, biossensores e amplificação genética portátil formam a espinha dorsal do diagnóstico rápido.</p>
+
+    <div class="grid">
+      <!-- Antígeno -->
+      <article class="card glass col-4">
+        <span class="kicker">Imunocromatografia</span>
+        <h3>Testes de Antígeno (Lateral Flow)</h3>
+        <p>Detectam proteínas específicas de patógenos em minutos. Ótimos para triagens em massa.</p>
+        <span class="chip">Rápido</span>
+        <span class="chip">Baixo custo</span>
+      </article>
+
+      <!-- Anticorpos -->
+      <article class="card glass col-4">
+        <span class="kicker">Soroepidemiologia</span>
+        <h3>Testes de Anticorpos (IgM/IgG)</h3>
+        <p>Indicadores de contato prévio com o agente. Úteis para vigilância, não para início de sintomas.</p>
+        <span class="chip">Triagem populacional</span>
+      </article>
+
+      <!-- RT-PCR -->
+      <article class="card glass col-4">
+        <span class="kicker">Biologia Molecular</span>
+        <h3>RT-PCR</h3>
+        <p>Amplifica material genético para detectar presença de vírus/bactérias com alta sensibilidade.</p>
+        <span class="chip">Alta precisão</span>
+      </article>
+
+      <!-- Antígeno vs PCR -->
+      <article class="card glass col-6">
+        <span class="kicker">Comparações essenciais</span>
+        <h3>Testes COVID: Antígeno vs RT-PCR</h3>
+        <table class="table" aria-label="Tabela comparando antígeno e RT-PCR">
+          <thead>
+            <tr><th>Aspecto</th><th>Antígeno</th><th>RT-PCR</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Tempo de resultado</td><td>~15 min</td><td>Horas</td></tr>
+            <tr><td>Sensibilidade</td><td>Média</td><td>Alta</td></tr>
+            <tr><td>Uso ideal</td><td>Triagem/alto fluxo</td><td>Confirmação/diagnóstico</td></tr>
+            <tr><td>Infraestrutura</td><td>Mínima</td><td>Laboratório/termociclador</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <!-- Gravidez -->
+      <article class="card glass col-6">
+        <span class="kicker">Clássico da biotecnologia</span>
+        <h3>Como funciona o teste de gravidez?</h3>
+        <p>
+          Baseia-se em <strong>imunocromatografia</strong> para detectar o hormônio <strong>hCG</strong> na urina. Anticorpos conjugados a partículas
+          migram pela tira; se houver hCG, formam um “sanduíche” e uma linha colorida aparece na área de teste.
+        </p>
+        <ul>
+          <li>Janela: a partir de ~10–14 dias pós-concepção</li>
+          <li>Interpretação: linha de controle deve sempre aparecer</li>
+          <li>Falsos negativos: coleta muito precoce ou urina diluída</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================================
+       APLICAÇÕES NA SAÚDE
+       ================================ -->
+  <section id="aplicacoes" class="glass">
+    <div class="section-title">
+      <span class="dot"></span>
+      <h2>Aplicações na Saúde</h2>
+    </div>
+    <div class="grid">
+      <div class="card glass col-4">
+        <h3>Pronto Atendimento</h3>
+        <p>Decisões rápidas em febre, dor torácica, infecções respiratórias, dengue e influenza.</p>
+      </div>
+      <div class="card glass col-4">
+        <h3>Vigilância &amp; Surtos</h3>
+        <p>Detecção precoce e isolamento direcionado para reduzir transmissão.</p>
+      </div>
+      <div class="card glass col-4">
+        <h3>Atenção Primária</h3>
+        <p>Testes de glicemia, lipidograma rápido, teste de estreptococo e urinálise point-of-care.</p>
+      </div>
+      <div class="card glass col-6">
+        <h3>Doenças Infecciosas</h3>
+        <p>HIV, sífilis, hepatites, malária e COVID-19 com diferentes abordagens (antígeno, anticorpo e ácido nucleico).</p>
+      </div>
+      <div class="card glass col-6">
+        <h3>Oncologia &amp; Genômica</h3>
+        <p>Biossensores líquidos, ctDNA e painéis portáteis para mutações com impacto terapêutico.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================
+       VANTAGENS e DESAFIOS
+       ================================ -->
+  <section id="vantagens">
+    <div class="section-title">
+      <span class="dot"></span>
+      <h2>Vantagens</h2>
+    </div>
+    <div class="grid">
+      <div class="card glass col-4">
+        <h3>Velocidade</h3>
+        <p>Resultados na consulta, reduzindo ansiedade e tempo de isolamento.</p>
+      </div>
+      <div class="card glass col-4">
+        <h3>Acesso</h3>
+        <p>Uso em locais remotos sem infraestrutura laboratorial complexa.</p>
+      </div>
+      <div class="card glass col-4">
+        <h3>Custo-efetividade</h3>
+        <p>Economia de tempo clínico e direcionamento preciso de exames confirmatórios.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="desafios" class="glass">
+    <div class="section-title">
+      <span class="dot"></span>
+      <h2>Desafios</h2>
+    </div>
+    <div class="grid">
+      <div class="card glass col-6">
+        <h3>Qualidade &amp; Validação</h3>
+        <p>Controlar lote, armazenamento e treinamento para manter sensibilidade e especificidade.</p>
+      </div>
+      <div class="card glass col-6">
+        <h3>Interpretação Clínica</h3>
+        <p>Entender janelas de detecção e probabilidades pré-teste para evitar falsos resultados.</p>
+      </div>
+      <div class="card glass col-12">
+        <h3>Equidade &amp; Ética</h3>
+        <p>Garantir acesso amplo, privacidade e uso responsável de dados diagnósticos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================
+       CURIOSIDADES (cards → pop-up)
+       ================================ -->
+  <section id="curiosidades">
+    <div class="section-title">
+      <span class="dot"></span>
+      <h2>Curiosidades</h2>
+    </div>
+
+    <div class="grid">
+      <div class="card glass curio col-4" data-curio-title="Linha de controle" data-curio-text="Em testes de fluxo lateral, a linha de controle serve para indicar que a migração da amostra ocorreu adequadamente. Sem ela, o resultado é inválido.">
+        <h3>Por que existe a linha de controle?</h3>
+        <p class="hint">Clique para saber</p>
+      </div>
+      <div class="card glass curio col-4" data-curio-title="Corantes & nanopartículas" data-curio-text="O ouro coloidal é muito usado por ter cor intensa e estável em nanopartículas, permitindo visualização a olho nu sem instrumentos.">
+        <h3>Ouro coloidal nos testes</h3>
+        <p class="hint">Clique para saber</p>
+      </div>
+      <div class="card glass curio col-4" data-curio-title="Amostra correta" data-curio-text="Swab mal coletado pode reduzir muito a sensibilidade de um teste de antígeno. A técnica e o tempo em relação ao início dos sintomas importam.">
+        <h3>Coleta faz diferença</h3>
+        <p class="hint">Clique para saber</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================
+       TECNOLOGIAS & COMPARAÇÕES
+       ================================ -->
+  <section id="tecnologias" class="glass">
+    <div class="section-title">
+      <span class="dot"></span>
+      <h2>Tecnologias e Comparações</h2>
+    </div>
+    <p class="lead">Do laboratório ao bolso: microfluídica, isotermais e biossensores óticos/eletrônicos.</p>
+
+    <div class="grid">
+      <div class="card glass col-6">
+        <h3>Plataformas</h3>
+        <ul>
+          <li><strong>Fluxo lateral (LFA):</strong> anticorpos em matriz de nitrocelulose → leitura visual.</li>
+          <li><strong>Isotermal (LAMP/RPA):</strong> amplificação sem ciclos térmicos complexos.</li>
+          <li><strong>CRISPR-diagnostics:</strong> repórteres fluorescentes ativados por Cas.</li>
+          <li><strong>Microfluídica:</strong> “lab-on-a-chip” com volumes em microlitros.</li>
+          <li><strong>Biossensores:</strong> transdução eletroquímica ou ótica (SPR, plasmonics).</li>
+        </ul>
+      </div>
+
+      <div class="card glass col-6">
+        <h3>Comparação Rápida</h3>
+        <table class="table" aria-label="Tabela de comparação tecnológica">
+          <thead><tr><th>Tecnologia</th><th>Tempo</th><th>Limite de detecção</th><th>Complexidade</th></tr></thead>
+          <tbody>
+            <tr><td>LFA</td><td>10–20 min</td><td>Médio</td><td>Baixa</td></tr>
+            <tr><td>LAMP</td><td>~30 min</td><td>Baixo</td><td>Média</td></tr>
+            <tr><td>CRISPR</td><td>~30–60 min</td><td>Muito baixo</td><td>Média/Alta</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================
+       TENDÊNCIAS FUTURAS (linha do tempo)
+       ================================ -->
+  <section id="futuro">
+    <div class="section-title">
+      <span class="dot"></span>
+      <h2>Próximas Gerações de Testes</h2>
+    </div>
+
+    <div class="grid">
+      <div class="card glass col-12">
+        <h3>Linha do tempo de avanços</h3>
+        <div class="timeline" aria-label="Linha do tempo de avanços tecnológicos">
+          <div class="t-item">
+            <div class="t-year">1990s</div>
+            <div class="t-note">Popularização dos testes de gravidez de fluxo lateral para uso domiciliar.</div>
+          </div>
+          <div class="t-item">
+            <div class="t-year">2000s</div>
+            <div class="t-note">Expansão para infecções: HIV, malária, dengue e influenza.</div>
+          </div>
+          <div class="t-item">
+            <div class="t-year">2010s</div>
+            <div class="t-note">Microfluídica e LAMP trazem biologia molecular para o point-of-care.</div>
+          </div>
+          <div class="t-item">
+            <div class="t-year">2020–2022</div>
+            <div class="t-note">Pandemia acelera antígeno e RT-PCR portáteis, além de autoamostragem.</div>
+          </div>
+          <div class="t-item">
+            <div class="t-year">2023–2025</div>
+            <div class="t-note">Integração com apps, leitura por câmera e conectividade para vigilância.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card glass col-6">
+        <h3>O que vem por aí</h3>
+        <ul>
+          <li>Testes multiplex: um cartucho, vários patógenos.</li>
+          <li>Detecção de resistência antimicrobiana em minutos.</li>
+          <li>Leitura via smartphone com IA para reduzir erros de interpretação.</li>
+          <li>Sensores vestíveis para marcadores inflamatórios.</li>
+        </ul>
+      </div>
+
+      <div class="card glass col-6">
+        <h3>Possíveis usos no futuro</h3>
+        <ul>
+          <li>Monitoramento domiciliar de quimioterapia (biomarcadores de toxicidade).</li>
+          <li>Triagem rápida de câncer com cfDNA em consultório.</li>
+          <li>Redes de testes em farmácias conectadas a sistemas de saúde.</li>
+          <li>Passaportes de saúde dinâmicos (com privacidade preservada).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================
+       BOTÃO VOLTAR AO TOPO
+       ================================ -->
+  <button id="toTop" class="btn btn-primary" aria-label="Voltar ao topo">↑ Topo</button>
+
+  <!-- ================================
+       RODAPÉ
+       ================================ -->
+  <footer role="contentinfo">
+    <div style="max-width:var(--maxw);margin:0 auto">
+      <strong>Biotecnologia na Saúde — Testes Rápidos</strong>
+      <div class="links">
+        <a href="#intro">Início</a> ·
+        <a href="#tipos">Tipos</a> ·
+        <a href="#tecnologias">Tecnologias</a> ·
+        <a href="#futuro">Tendências</a>
+      </div>
+      <p style="margin-top:.6rem">
+        Conteúdo educativo. Procure orientações clínicas e regulatórias locais antes de tomar decisões.
+      </p>
+      <p>Créditos de design e código: Você. © <span id="year"></span></p>
+    </div>
+  </footer>
+
+  <!-- ====================================
+       MODAL DE CURIOSIDADES (reutilizável)
+       ==================================== -->
+  <div class="modal" id="modal" aria-hidden="true" aria-labelledby="modal-title" role="dialog">
+    <div class="content glass-strong">
+      <button class="close" id="closeModal" aria-label="Fechar pop-up">Fechar</button>
+      <h3 id="modal-title" style="margin-right:2.6rem">Título</h3>
+      <p id="modal-text" class="lead" style="margin-top:.2rem">Texto</p>
+    </div>
+  </div>
+
+  <!-- ================================
+       SCRIPTS (JS) — tudo embutido
+       ================================ -->
+  <script>
+    // Utilitário: selecionar
+    const $ = (sel, all=false) => all ? document.querySelectorAll(sel) : document.querySelector(sel);
+
+    // Ano no rodapé
+    $('#year').textContent = new Date().getFullYear();
+
+    // =========================
+    // Menu hambúrguer responsivo
+    // =========================
+    const burger = $('#burger');
+    const menu = $('#menu');
+
+    const toggleMenu = () => {
+      const open = menu.classList.toggle('open');
+      burger.classList.toggle('is-open', open);
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    burger.addEventListener('click', toggleMenu);
+
+    // Fechar menu ao clicar em link (em telas menores)
+    $('.menu', true).forEach(list => {
+      list.addEventListener('click', (ev) => {
+        if(ev.target.matches('a.nav-link')) {
+          menu.classList.remove('open');
+          burger.classList.remove('is-open');
+          burger.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    // =========================
+    // Scroll suave + ScrollSpy
+    // =========================
+    const links = $('.nav-link', true);
+    links.forEach(a => {
+      a.addEventListener('click', e => {
+        // scroll suave manual para compensar header
+        e.preventDefault();
+        const id = a.getAttribute('href');
+        const el = document.querySelector(id);
+        if(!el) return;
+        const y = el.getBoundingClientRect().top + window.scrollY - 72; // compensar header
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      });
+    });
+
+    // Destacar link ativo conforme rolagem
+    const sections = ['#intro','#importancia','#tipos','#aplicacoes','#vantagens','#desafios','#curiosidades','#tecnologias','#futuro']
+      .map(id => document.querySelector(id)).filter(Boolean);
+
+    const onScrollSpy = () => {
+      const pos = window.scrollY + 90;
+      let current = sections[0]?.id;
+      sections.forEach(sec => {
+        if (sec.offsetTop <= pos) current = sec.id;
+      });
+      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+    };
+    document.addEventListener('scroll', onScrollSpy, {passive:true});
+    window.addEventListener('load', onScrollSpy);
+
+    // =========================
+    // Botão "Voltar ao Topo"
+    // =========================
+    const toTop = $('#toTop');
+    const onScrollTopBtn = () => {
+      if (window.scrollY > 400) toTop.classList.add('show');
+      else toTop.classList.remove('show');
+    };
+    document.addEventListener('scroll', onScrollTopBtn, {passive:true});
+    toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+    // =========================
+    // Modal de Curiosidades
+    // =========================
+    const modal = $('#modal');
+    const modalTitle = $('#modal-title');
+    const modalText = $('#modal-text');
+    const closeModal = () => {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+    };
+    $('#closeModal').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeModal(); });
+
+    // Abrir modal ao clicar nos cards .curio
+    $('.curio', true).forEach(card => {
+      card.addEventListener('click', () => {
+        modalTitle.textContent = card.dataset.curioTitle || 'Curiosidade';
+        modalText.textContent = card.dataset.curioText || '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden','false');
+      });
+    });
+
+    // =========================
+    // Contadores (estatísticas)
+    // =========================
+    const counters = $('.stat .num', true);
+    let countersStarted = false;
+    const startCounters = () => {
+      if (countersStarted) return;
+      countersStarted = true;
+      counters.forEach(el => {
+        const target = parseInt(el.dataset.count || '0', 10);
+        const start = 0;
+        const dur = 1200 + Math.random()*600;
+        const t0 = performance.now();
+
+        const tick = (t) => {
+          const p = Math.min(1, (t - t0) / dur);
+          const val = Math.floor(start + (target - start) * (0.5 - Math.cos(p*Math.PI)/2));
+          el.textContent = val;
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    };
+
+    // Iniciar contadores quando seção ficar visível
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) startCounters();
+      });
+    }, {threshold:.25});
+    const importancia = document.querySelector('#importancia');
+    if (importancia) obs.observe(importancia);
+
+    // =========================
+    // Melhorias de acessibilidade
+    // =========================
+    // Foco visível ao navegar por teclado
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') document.body.classList.add('outline');
+    });
+  </script>
+</body>
+</html>
